@@ -1,0 +1,6 @@
+{
+  "name": "usage-band",
+  "description": "A Claude Code mod showing rate-limit usage and estimated session cost above the prompt",
+  "owner": { "name": "Liam" },
+  "plugins": [{ "name": "usage-band", "source": "./" }]
+}

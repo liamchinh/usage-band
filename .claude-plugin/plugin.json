@@ -1,0 +1,9 @@
+{
+  "name": "usage-band",
+  "version": "0.2.0",
+  "description": "Band above the prompt: 5h and weekly usage with countdowns, and estimated session cost",
+  "author": { "name": "Liam", "url": "https://github.com/liamchinh" },
+  "homepage": "https://github.com/liamchinh/usage-band",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
