@@ -3,7 +3,7 @@
 A Claude Code mod that draws one line above the prompt with your rate-limit usage, how long until each window resets, and the estimated cost of the current session:
 
 ```
-5h ▰▰▰▰▱ 90% · 32m left  |  7d ▰▰▱▱▱ 45% · 3d 4h left  |  ~$0.30 session (est.)
+5h ▰▰▰▰▱ 90% · 32m left  |  7d ▰▰▱▱▱ 45% · 3d 4h00m left  |  ~$0.30 session (est.)
 ```
 
 Each window turns green under 50%, yellow from 50%, red from 80%. The countdowns tick once a minute, and the numbers refresh after each turn.

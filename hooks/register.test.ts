@@ -15,12 +15,14 @@ test('keeps the 5h and 7d windows and drops others', () => {
   )
   expect(r.windows.map(w => w.kind)).toEqual(['five_hour', 'seven_day'])
   expect(segment(r.windows[0]!, AT)).toEqual('5h ▰▰▰▰▱ 90% · 32m left')
-  expect(segment(r.windows[1]!, AT)).toEqual('7d ▰▰▱▱▱ 45% · 3d 4h left')
+  expect(segment(r.windows[1]!, AT)).toEqual('7d ▰▰▱▱▱ 45% · 3d 4h00m left')
 })
 
 test('countdown, bar and color thresholds', () => {
-  expect(left(130 * 60000)).toEqual('2h10')
-  expect(left(-5000)).toEqual('0m')
+  expect(left(130 * 60000)).toEqual('2h10m')
+  expect(left(10 * 60000)).toEqual('10m')
+  expect(left(65_500)).toEqual('1m06s')
+  expect(left(-5000)).toEqual('0m00s')
   expect(bar(0)).toEqual('▱▱▱▱▱')
   expect(bar(100)).toEqual('▰▰▰▰▰')
   expect([tone(49), tone(50), tone(80)]).toEqual(['success', 'warning', 'error'])

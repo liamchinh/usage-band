@@ -16,11 +16,15 @@ export const toReading = (rateLimits: SessionRateLimit[], cost?: SessionCost): R
 })
 
 export const left = (ms: number): string => {
-  const m = Math.max(0, Math.ceil(ms / 60000))
+  const s = Math.max(0, Math.ceil(ms / 1000))
+  const m = Math.floor(s / 60)
+  const ss = `${String(s % 60).padStart(2, '0')}s`
+  if (m < 10) return `${m}m${ss}`
   if (m < 60) return `${m}m`
   const h = Math.floor(m / 60)
-  if (h < 24) return `${h}h${String(m % 60).padStart(2, '0')}`
-  return `${Math.floor(h / 24)}d ${h % 24}h`
+  const mm = `${String(m % 60).padStart(2, '0')}m`
+  if (h < 24) return `${h}h${mm}`
+  return `${Math.floor(h / 24)}d ${h % 24}h${mm}`
 }
 
 export const bar = (pct: number): string => {
@@ -42,8 +46,8 @@ export const register: Register = on => {
     await update($, reading, () => toReading(u.rateLimits, u.cost))
     const t = await $.clock.now()
     await update($, now, () => t)
-    // redraw once a minute so the countdowns move between turns
-    $.clock.every(60_000, async () => {
+    // redraw every second so the countdowns tick between turns
+    $.clock.every(1_000, async () => {
       const t2 = await $.clock.now()
       await update($, now, () => t2)
     })
