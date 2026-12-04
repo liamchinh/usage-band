@@ -1,6 +1,6 @@
 {
   "name": "usage-band",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Band above the prompt: 5h and weekly usage with countdowns, and estimated session cost",
   "author": { "name": "Liam", "url": "https://github.com/liamchinh" },
   "homepage": "https://github.com/liamchinh/usage-band",
